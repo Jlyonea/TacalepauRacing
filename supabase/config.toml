@@ -1,0 +1,9 @@
+project_id = "tacalepau-racing"
+
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/minha-conta"]
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
