@@ -9,10 +9,8 @@ export const PUBLIC_NAV: NavItem[] = [
   { to: '/quem-somos', label: 'Quem somos', description: 'História, como funciona e categorias.' },
   { to: '/classificacoes', label: 'Classificações', description: 'Pontuação por temporada e categoria.' },
   { to: '/calendario', label: 'Calendário', description: 'Datas e horários de todas as etapas.' },
-  { to: '/transmissoes', label: 'Transmissões', description: 'Assista às etapas que já aconteceram.' },
-  { to: '/fotos', label: 'Fotos', description: 'Álbuns por temporada e etapa.' },
+  { to: '/midia', label: 'Mídia', description: 'Fotos e transmissões do campeonato.' },
   { to: '/regulamento', label: 'Regulamento', description: 'Regras oficiais do campeonato.' },
-  { to: '/calculadora', label: 'Calculadora', description: 'Simule a última etapa e descubra o campeão.' },
   { to: '/patrocinadores', label: 'Patrocinadores', description: 'Quem acelera junto com a gente.' },
   { to: '/contato', label: 'Contato', description: 'Fale com a organização.' },
 ];

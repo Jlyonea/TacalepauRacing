@@ -1,17 +1,16 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import { RequireAuth } from './auth/guards';
 import { AdminLayout } from './components/layout/AdminLayout';
 import { SiteLayout } from './components/layout/SiteLayout';
 import { AboutPage } from './pages/AboutPage';
 import { AccountPage } from './pages/AccountPage';
-import { BroadcastsPage } from './pages/BroadcastsPage';
 import { CalendarPage } from './pages/CalendarPage';
 import { ChampionCalculatorPage } from './pages/ChampionCalculatorPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { PhotosPage } from './pages/PhotosPage';
+import { MediaPage } from './pages/MediaPage';
 import { RegulationPage } from './pages/RegulationPage';
 import { SignUpPage } from './pages/SignUpPage';
 import { SponsorsPage } from './pages/SponsorsPage';
@@ -35,8 +34,9 @@ export function App() {
 		<Route path="quem-somos" element={<AboutPage />} />
 		<Route path="classificacoes" element={<StandingsPage />} />
 		<Route path="calendario" element={<CalendarPage />} />
-		<Route path="transmissoes" element={<BroadcastsPage />} />
-		<Route path="fotos" element={<PhotosPage />} />
+		<Route path="midia" element={<MediaPage />} />
+		<Route path="transmissoes" element={<Navigate to="/midia?aba=transmissoes" replace />} />
+		<Route path="fotos" element={<Navigate to="/midia?aba=fotos" replace />} />
 		<Route path="regulamento" element={<RegulationPage />} />
 		<Route path="calculadora" element={<ChampionCalculatorPage />} />
 		<Route path="patrocinadores" element={<SponsorsPage />} />

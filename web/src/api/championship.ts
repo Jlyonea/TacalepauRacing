@@ -1,9 +1,21 @@
 import { db, execute, unwrap } from './client';
+import { supabase } from '../lib/supabase';
+import {
+  DEMO_CATEGORIES,
+  DEMO_ENTRIES,
+  DEMO_POINTS_TABLE,
+  DEMO_RESULTS,
+  DEMO_SEASON,
+  DEMO_STAGES,
+} from '../demo/mockData';
 import type { Category, Driver, PointsTableRow, Season, SeasonEntry, Stage, StageResult } from './types';
 
 // Seasons ---------------------------------------------------------------------
 
 export function listSeasons(): Promise<Season[]> {
+  if (!supabase) {
+    return Promise.resolve([DEMO_SEASON]);
+  }
   return unwrap<Season[]>(db().from('seasons').select('*').order('year', { ascending: false }));
 }
 
@@ -33,12 +45,18 @@ export function pickDefaultSeason(seasons: readonly Season[]): Season | null {
 // Categories ------------------------------------------------------------------
 
 export function listCategories(): Promise<Category[]> {
+  if (!supabase) {
+    return Promise.resolve(DEMO_CATEGORIES);
+  }
   return unwrap<Category[]>(db().from('categories').select('*').order('sort_order'));
 }
 
 // Drivers and season entries --------------------------------------------------
 
 export function listDrivers(): Promise<Driver[]> {
+  if (!supabase) {
+    return Promise.resolve(DEMO_ENTRIES.map((entry) => entry.driver));
+  }
   return unwrap<Driver[]>(db().from('drivers').select('*').order('full_name'));
 }
 
@@ -55,6 +73,9 @@ export function deleteDriver(id: number): Promise<void> {
 }
 
 export function listSeasonEntries(seasonId: number): Promise<SeasonEntry[]> {
+  if (!supabase) {
+    return Promise.resolve(seasonId === DEMO_SEASON.id ? DEMO_ENTRIES : []);
+  }
   return unwrap<SeasonEntry[]>(db().from('season_entries').select('*, driver:drivers(*)').eq('season_id', seasonId));
 }
 
@@ -75,6 +96,9 @@ export function deleteSeasonEntry(id: number): Promise<void> {
 // Stages ----------------------------------------------------------------------
 
 export function listStages(seasonId: number): Promise<Stage[]> {
+  if (!supabase) {
+    return Promise.resolve(seasonId === DEMO_SEASON.id ? DEMO_STAGES : []);
+  }
   return unwrap<Stage[]>(db().from('stages').select('*').eq('season_id', seasonId).order('stage_number'));
 }
 
@@ -95,11 +119,17 @@ export function deleteStage(id: number): Promise<void> {
 // Points table ----------------------------------------------------------------
 
 export function listPointsTable(seasonId: number): Promise<PointsTableRow[]> {
+  if (!supabase) {
+    return Promise.resolve(seasonId === DEMO_SEASON.id ? DEMO_POINTS_TABLE : []);
+  }
   return unwrap<PointsTableRow[]>(db().from('points_table').select('*').eq('season_id', seasonId).order('position'));
 }
 
 /** Season ids that have at least one row in the points table. */
 export async function listSeasonIdsWithPointsTable(): Promise<Set<number>> {
+  if (!supabase) {
+    return new Set([DEMO_SEASON.id]);
+  }
   const rows = await unwrap<Pick<PointsTableRow, 'season_id'>[]>(db().from('points_table').select('season_id'));
   return new Set(rows.map((row) => row.season_id));
 }
@@ -114,6 +144,9 @@ export async function replacePointsTable(seasonId: number, rows: readonly { posi
 // Stage results ---------------------------------------------------------------
 
 export function listResultsForStages(stageIds: readonly number[]): Promise<StageResult[]> {
+  if (!supabase) {
+	return Promise.resolve(DEMO_RESULTS.filter((result) => stageIds.includes(result.stage_id)));
+  }
   if (stageIds.length === 0) {
 	return Promise.resolve([]);
   }

@@ -1,4 +1,5 @@
-import { PUBLIC_BUCKET, requireSupabase } from '../lib/supabase';
+import { PUBLIC_BUCKET, requireSupabase, supabase } from '../lib/supabase';
+import { DEMO_BROADCASTS, DEMO_PHOTO_ALBUMS, DEMO_REGULATIONS, DEMO_SPONSORS } from '../demo/mockData';
 import { db, execute, unwrap } from './client';
 import type { Broadcast, PhotoAlbum, Regulation, Sponsor } from './types';
 
@@ -30,6 +31,9 @@ export async function removePublicFile(path: string | null | undefined): Promise
 export type SponsorInput = Omit<Sponsor, 'id'>;
 
 export function listSponsors(onlyHome = false): Promise<Sponsor[]> {
+  if (!supabase) {
+    return Promise.resolve(DEMO_SPONSORS.filter((sponsor) => !onlyHome || sponsor.show_on_home));
+  }
   let query = db().from('sponsors').select('*').order('sort_order').order('name');
   if (onlyHome) {
 	query = query.eq('show_on_home', true);
@@ -54,6 +58,9 @@ export function deleteSponsor(id: number): Promise<void> {
 export type BroadcastInput = Omit<Broadcast, 'id'>;
 
 export function listBroadcasts(): Promise<Broadcast[]> {
+  if (!supabase) {
+	return Promise.resolve(DEMO_BROADCASTS);
+  }
   return unwrap<Broadcast[]>(
 	db().from('broadcasts').select('*').order('broadcast_date', { ascending: false, nullsFirst: false }).order('id', { ascending: false }),
   );
@@ -76,6 +83,9 @@ export function deleteBroadcast(id: number): Promise<void> {
 export type PhotoAlbumInput = Omit<PhotoAlbum, 'id'>;
 
 export function listPhotoAlbums(seasonId: number): Promise<PhotoAlbum[]> {
+  if (!supabase) {
+    return Promise.resolve(DEMO_PHOTO_ALBUMS.filter((album) => album.season_id === seasonId));
+  }
   return unwrap<PhotoAlbum[]>(db().from('photo_albums').select('*').eq('season_id', seasonId).order('id'));
 }
 
@@ -94,6 +104,9 @@ export function deletePhotoAlbum(id: number): Promise<void> {
 // Regulations -----------------------------------------------------------------
 
 export function listRegulations(): Promise<Regulation[]> {
+  if (!supabase) {
+    return Promise.resolve(DEMO_REGULATIONS);
+  }
   return unwrap<Regulation[]>(db().from('regulations').select('*').order('created_at', { ascending: false }));
 }
 

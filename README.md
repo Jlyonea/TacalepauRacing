@@ -29,7 +29,7 @@ web/
 
 ## Rodar localmente
 
-Pré-requisito: Node 20+. O Supabase é opcional para visualizar a interface; sem ele, funcionalidades que dependem de dados, autenticação e arquivos remotos não estarão disponíveis. Não crie `web/.env.local` enquanto não for conectar o Supabase.
+Pré-requisito: Node 20+. Sem `web/.env.local`, o app entra no modo demonstração e usa dados temporários de `web/src/demo/mockData.ts` (incluindo a classificação Pro de 2026 baseada no print de referência). Não precisa de Supabase para navegar e apresentar a interface; autenticação, gravações e dados oficiais só funcionam depois da integração. Os dados demonstrativos devem ser removidos quando o CRUD real for implementado.
 
 ```bash
 cd web
@@ -86,7 +86,7 @@ Nunca use a chave `service_role` no front-end.
 
 ## Pendências
 
-- Logo oficial (hoje é um logo em texto em `BrandLogo.tsx`).
+- Logo enviada aplicada em `web/public/tacalepau-logo.png`, circular no header e usada como favicon.
 - Telefone de contato oficial (`VITE_CONTACT_PHONE`).
 - Textos oficiais de "Quem somos", história e descrição das categorias (`web/src/content/about.ts`).
 - Layout final da tabela de classificação conforme o print de referência.

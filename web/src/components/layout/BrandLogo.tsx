@@ -1,12 +1,10 @@
 import { Link } from 'react-router-dom';
 
-/** Text logo until the official logo file is available. */
+/** Official championship logo. */
 export function BrandLogo({ compact = false }: { compact?: boolean }) {
   return (
 	<Link to="/" className={`brand-logo${compact ? ' is-compact' : ''}`} aria-label="Tacalepau Racing - início">
-	  <span className="brand-logo-mark" aria-hidden="true">
-		T
-	  </span>
+	  <img className="brand-logo-image" src="/tacalepau-logo.png" alt="" />
 	  <span className="brand-logo-text">
 		Tacalepau<span className="brand-logo-accent">Racing</span>
 	  </span>

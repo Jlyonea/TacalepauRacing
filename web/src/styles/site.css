@@ -137,6 +137,15 @@ h3,
   color: #fff;
 }
 
+.brand-logo-image {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--brand);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .brand-logo-mark {
   display: inline-grid;
   place-items: center;
@@ -159,6 +168,11 @@ h3,
 }
 
 .brand-logo.is-compact .brand-logo-mark {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.brand-logo.is-compact .brand-logo-image {
   width: 1.8rem;
   height: 1.8rem;
 }

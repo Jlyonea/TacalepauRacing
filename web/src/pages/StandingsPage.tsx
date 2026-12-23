@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { toStandingsEntries, toStandingsResults, toStandingsStages } from '../api/standingsData';
 import { CategoryTabs } from '../components/common/CategoryTabs';
 import { EmptyState, ErrorAlert, LoadingState } from '../components/common/Feedback';
@@ -38,10 +39,13 @@ export function StandingsPage() {
 		  <>
 			<div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
 			  <CategoryTabs categories={standings.categories} value={categoryId} onChange={standings.setCategoryId} />
-			  <span className="small text-secondary d-inline-flex align-items-center gap-1">
-				{discardEnabled ? 'Temporada com descarte' : 'Temporada sem descarte'}
-				{discardEnabled && <InfoTooltip text={DISCARD_RULE_TEXT} label="Como funciona o descarte" />}
-			  </span>
+			  <div className="d-flex flex-wrap align-items-center gap-3">
+				<span className="small text-secondary d-inline-flex align-items-center gap-1">
+				  {discardEnabled ? 'Temporada com descarte' : 'Temporada sem descarte'}
+				  {discardEnabled && <InfoTooltip text={DISCARD_RULE_TEXT} label="Como funciona o descarte" />}
+				</span>
+				<Link to="/calculadora" className="btn btn-brand">Abrir calculadora</Link>
+			  </div>
 			</div>
 			{standings.loading && <LoadingState />}
 			{view && view.rows.length === 0 && <EmptyState>Nenhum piloto cadastrado nesta categoria.</EmptyState>}
