@@ -29,15 +29,25 @@ web/
 
 ## Rodar localmente
 
-Pré-requisitos: Node 20+ e um projeto no Supabase.
+Pré-requisito: Node 20+. O Supabase é opcional para visualizar a interface; sem ele, funcionalidades que dependem de dados, autenticação e arquivos remotos não estarão disponíveis. Não crie `web/.env.local` enquanto não for conectar o Supabase.
 
 ```bash
 cd web
-npm install
-cp .env.example .env.local   # preencha as variáveis
+npm ci
 npm run dev                  # http://localhost:5173
+```
+
+Para rodar os testes e gerar o build local:
+
+```bash
 npm test                     # testes (Vitest)
 npm run build                # tsc + vite build
+```
+
+Para conectar o Supabase depois, crie `web/.env.local` a partir do exemplo e preencha as variáveis:
+
+```bash
+cp .env.example .env.local
 ```
 
 ### Variáveis de ambiente (`web/.env.local` e Vercel)

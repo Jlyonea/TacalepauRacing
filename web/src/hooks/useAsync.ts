@@ -20,8 +20,8 @@ export function useAsync<T>(loader: () => Promise<T>, deps: DependencyList): Asy
 	let active = true;
 	setLoading(true);
 	setError(null);
-	loaderRef
-	  .current()
+	Promise.resolve()
+	  .then(() => loaderRef.current())
 	  .then((value) => {
 		if (active) {
 		  setData(value);
