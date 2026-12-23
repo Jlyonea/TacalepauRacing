@@ -86,7 +86,7 @@ Nunca use a chave `service_role` no front-end.
 
 ## Pendências
 
-- Logo enviada aplicada em `web/public/tacalepau-logo.png`, circular no header; versão redonda em `web/public/favicon-round.png` usada como ícone da aba.
+- Logo enviada aplicada em `web/public/tacalepau-logo.png`, circular no header; ícones da aba gerados a partir dela (`favicon.ico`, `favicon-32.png`, `favicon.svg` e `apple-touch-icon.png` em `web/public/`).
 - Telefone de contato oficial (`VITE_CONTACT_PHONE`).
 - Textos oficiais de "Quem somos", história e descrição das categorias (`web/src/content/about.ts`).
 - Layout final da tabela de classificação conforme o print de referência.
